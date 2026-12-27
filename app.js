@@ -1,30 +1,72 @@
-const G="https://github.com/Djmacco/",$=s=>document.querySelector(s);
-const P=[
-{t:"AI-Powered Inventory Management System",i:"inv-ai.jpg",b:["Built the backend (NestJS, TypeScript, Prisma, PostgreSQL), a web PWA, and an offline-first desktop app (Tauri, React) for a large-scale AI inventory platform.","Built product barcode generation, expiry-date tracking, and an AI assistant with voice commands.","Built offline AI shop analysis that shows what sells, when, and why, giving insights beyond traditional tools like Sage.","Implemented real-time updates and background jobs (Socket.IO, Redis, BullMQ); one API serves Flutter, JavaFX, and React/Next.js clients."],g:["NestJS","TypeScript","Prisma","PostgreSQL","Redis","BullMQ","Socket.IO","Tauri","React","PWA"],l:[["Live demo","https://stockai-online.vercel.app"],["Backend code",G+"StockFlow-AI-Backend"]]},
-{t:"Store Security AI",i:"camera%20detection.jpg",b:["Developed an AI-powered real-time threat detection system using PyTorch, YOLOv8, and LSTM.","Engineered a 3-layer architecture for behavioral and weapon detection achieving 88% accuracy.","Successfully identified 5 critical security threats in mobile money point field testing."],g:["Python","PyTorch","YOLOv8","LSTM"],l:[["Code",G+"security_store_alert_AI"]]},
-{t:"ISSTMADD Chatbot (Campus AI)",i:"light%20mood%20chatbot%20isstmadd.jpg",b:["Built a bilingual (EN/FR) virtual campus assistant serving 500+ university students.","Combined a residual LSTM intent classifier with a Gemini API fallback to achieve 92% inquiry accuracy.","Built an administrative dashboard tracking 200+ enrollment metrics and feedback history."],g:["Python","PyTorch","LSTM","Gemini API","Flask","SQLAlchemy"],l:[["Code",G+"Campus-AI-Chatbot"]]},
-{t:"RestoPulse (Responsive Restaurant Platform)",i:"restaurant-site.jpg",b:["Built a bilingual (FR/EN) restaurant management platform with a responsive admin dashboard, a staff PWA, and a customer QR web app.","Covers waiter, kitchen, cashier, orders, daily reports, reservations, and audit log modules, with revenue analytics in FCFA."],g:["React","TypeScript","Tailwind CSS","PWA"],l:[["Live demo","https://restau-pluse.vercel.app"],["Code",G+"RestauPluse-online-website-"]]},
-{t:"Student Registration Portal",i:"student_portal.jpg",b:["Architected a secure student enrollment system supporting 500+ student records.","Implemented workflows reducing data entry errors by 35% through dynamic form validation.","Reduced manual paperwork processing time by 50% by automating student record management."],g:["PHP","MySQL","JavaScript","HTML5","CSS3"],l:[["Code",G+"Student-portal"]]},
-{t:"E-Commerce Platform",i:"dmomac.jpg",b:["Developed a full-stack e-commerce platform using Flask, Jinja2, and SQLAlchemy.","Designed responsive interfaces that reduced page load times by 25% for 100+ daily visitors.","Built an administrative control panel for real-time order tracking and inventory management across 50+ product SKUs."],g:["Python","Flask","Jinja2","SQLAlchemy"],l:[["Code",G+"E-commerce-platform"]]}];
-const E=[
-{t:"Founder &amp; AI Engineer, MacFusion Tech",d:"August 2024 – June 2026",b:["Built and deployed custom ML models (intent classification, object detection) into live commercial applications.","Delivered 20+ web applications and REST APIs using React, Node.js, and Flask for clients in Cameroon.","Cut query times by 30% by optimizing MySQL databases.","Built backend services with real-time updates and background job processing (Socket.IO, Celery, Redis).","Ran CI/CD, Docker, and Nginx deployments using Git/GitHub workflows."]},
-{t:"AI Software Developer Intern, ISSTMADD",d:"Jun – Sep 2025, Ngaoundéré",b:["Built a bilingual (EN/FR) admission chatbot with intent classification for 500+ users.","Cut administrative workload by 60% by automating inquiry handling.","Developed backend conversational flows handling 100+ daily inquiries."]}];
-const S=[["AI &amp; Machine Learning","PyTorch, YOLOv8, LSTM, OpenCV, NumPy, Pandas, Gemini API, NLP, Computer Vision, Intent Classification"],["Languages","Python, JavaScript, TypeScript, PHP, Java, SQL, HTML/CSS"],["Frameworks &amp; Libraries","React, Node.js, NestJS, Tauri, PWA, Laravel, Flask, Tailwind CSS, Bootstrap"],["Databases &amp; Architecture","PostgreSQL, MySQL, MongoDB, Redis, REST APIs, Prisma, SQLAlchemy, Celery, Socket.IO"],["Cloud &amp; DevOps","CI/CD Pipelines, Vercel, Docker, Linux Server Administration, Nginx/Apache, Git/GitHub Workflows"]];
-const D=[["BSc in Software Engineering, ISSTMADD","July 2026","Focus on software development, database systems, algorithms, AI, and software engineering."],["HND in Computer Software Engineering, ISSTMADD","August 2025","2-year program focused on software architecture, core database design, and web technologies."]];
-const ul=a=>`<ul class="b">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
-$("#pj").innerHTML=P.map(p=>`<article class="card proj"><img src="/${p.i}" alt="${p.t}" loading="lazy"><div><h3>${p.t}</h3>${ul(p.b)}<div class="links">${p.l.map(k=>`<a href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join("")}</div><div class="chips">${p.g.map(c=>`<span class="chip">${c}</span>`).join("")}</div></div></article>`).join("");
-$("#ex").innerHTML=E.map(e=>`<article class="card"><h3>${e.t}</h3><p class="when">${e.d}</p>${ul(e.b)}</article>`).join("");
-$("#sk").innerHTML=S.map(s=>`<div><h3>${s[0]}</h3><div class="chips">${s[1].split(", ").map(c=>`<span class="chip">${c}</span>`).join("")}</div></div>`).join("");
-$("#ed").innerHTML=D.map(d=>`<article class="card"><h3>${d[0]}</h3><p class="when">${d[1]}</p><p style="margin:0;color:#C9D4E6;font-size:.93rem">${d[2]}</p></article>`).join("");
-const links=[...document.querySelectorAll("nav a")];
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-30% 0px -60% 0px"});
-document.querySelectorAll("section").forEach(s=>io.observe(s));
-const top=$("#top");addEventListener("scroll",()=>top.classList.toggle("show",scrollY>600));
-top.onclick=()=>scrollTo({top:0});
-try{emailjs.init({publicKey:"MggbZOxEzWbRvrSyH"})}catch(e){}
-$("#f").addEventListener("submit",async ev=>{ev.preventDefault();const form=ev.currentTarget;const button=form.querySelector('button[type="submit"]');const st=$("#st");
- button.disabled=true;button.textContent="Sending…";st.textContent="Sending your message…";st.style.color="";
- try{await emailjs.send("service_7h3xpxs","template_hr0r00k",{email:$("#fe").value.trim(),name:$("#fn").value.trim(),subject:$("#fs").value.trim(),message:$("#fm").value.trim()});
-  form.reset();st.textContent="Message sent successfully!";st.style.color="#4ADE80"}
- catch(e){st.textContent="Could not send. Please email bindemacvette@gmail.com directly.";st.style.color="#F87171"}
- finally{button.disabled=false;button.textContent="Send message"}});
+const menuToggle = document.querySelector('.menu-toggle');
+const siteNav = document.querySelector('#site-nav');
+const sidebar = document.querySelector('.sidebar');
+const navLinks = [...document.querySelectorAll('.nav-link')];
+
+menuToggle?.addEventListener('click', () => {
+  const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+  menuToggle.setAttribute('aria-expanded', String(!isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+  siteNav?.classList.toggle('is-open', !isOpen);
+  sidebar?.classList.toggle('is-menu-open', !isOpen);
+});
+
+navLinks.forEach((link) => link.addEventListener('click', () => {
+  menuToggle?.setAttribute('aria-expanded', 'false');
+  menuToggle?.setAttribute('aria-label', 'Open navigation');
+  siteNav?.classList.remove('is-open');
+  sidebar?.classList.remove('is-menu-open');
+}));
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  menuToggle?.setAttribute('aria-expanded', 'false');
+  menuToggle?.setAttribute('aria-label', 'Open navigation');
+  siteNav?.classList.remove('is-open');
+  sidebar?.classList.remove('is-menu-open');
+});
+
+if ('IntersectionObserver' in window) {
+  const sections = navLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => link.classList.toggle('is-active', link.hash === `#${entry.target.id}`));
+    });
+  }, { rootMargin: '-25% 0px -65% 0px' });
+  sections.forEach((section) => observer.observe(section));
+}
+
+document.querySelector('#copyright-year').textContent = new Date().getFullYear();
+
+const contactForm = document.querySelector('#contact-form');
+contactForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const status = document.querySelector('#form-status');
+  const values = Object.fromEntries(new FormData(form).entries());
+  button.disabled = true;
+  button.textContent = 'Sending...';
+  status.textContent = 'Sending your message...';
+  status.style.color = '';
+  try {
+    if (!window.emailjs) throw new Error('The message service is unavailable.');
+    await window.emailjs.send('service_7h3xpxs', 'template_hr0r00k', values);
+    form.reset();
+    status.textContent = 'Message sent. Thanks for reaching out.';
+    status.style.color = '#c6f277';
+  } catch {
+    status.textContent = 'Could not send right now. Please email bindemacvette@gmail.com directly.';
+    status.style.color = '#f3a89a';
+  } finally {
+    button.disabled = false;
+    button.innerHTML = 'Send a message <span aria-hidden="true">↗</span>';
+  }
+});
+
+try {
+  window.emailjs?.init({ publicKey: 'MggbZOxEzWbRvrSyH' });
+} catch {
+  // The form shows an inline fallback if the email service cannot initialize.
+}
