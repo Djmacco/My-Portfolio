@@ -1,147 +1,30 @@
-// skill bars — animate on scroll
-const skillFills = document.querySelectorAll(".skill-fill");
-
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.width = entry.target.dataset.width + "%";
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.3 },
-);
-
-skillFills.forEach((fill) => observer.observe(fill));
-
-// contact form elements
-const input_message = document.getElementById("message");
-const input_subject = document.querySelector(".input-subject");
-const input_email = document.querySelector(".input-email");
-const click_send = document.querySelector(".send-email");
-const input_name = document.querySelector(".input-name");
-
-// fill message when hire-me is clicked
-const showTextBox = () => {
-  if (input_message) input_message.value = "You are hired!";
-};
-
-// send email via emailjs
-const handel_send_click = () => {
-  const email = input_email.value.trim();
-  const subject = input_subject.value.trim();
-  const msg = input_message.value.trim();
-  const name = input_name.value.trim();
-
-  if (!email || !subject || !msg || !name) {
-    alert("Please fill in all fields.");
-    return;
-  }
-
-  emailjs.send("service_7h3xpxs", "template_hr0r00k", {
-    email,
-    subject,
-    message: msg,
-    name,
-  });
-
-  input_message.value = "";
-  input_email.value = "";
-  input_subject.value = "";
-  input_name.value = "";
-
-  const sent = document.querySelector(".email-sent");
-  sent.textContent = "Message sent successfully!";
-  setTimeout(() => (sent.textContent = ""), 4000);
-};
-
-if (click_send) click_send.addEventListener("click", handel_send_click);
-
-// mobile nav
-const close_nav = document.getElementById("close-nav-bar");
-const open_nav = document.getElementById("open-nav-bar");
-const nav_items = document.querySelector(".nav-bar .nav-items");
-
-const closeSideBar = () => {
-  nav_items.classList.remove("open-nav");
-  document.body.classList.remove("no-scroll");
-};
-
-if (close_nav) close_nav.addEventListener("click", closeSideBar);
-
-if (open_nav) {
-  open_nav.addEventListener("click", () => {
-    nav_items.classList.add("open-nav");
-    document.body.classList.add("no-scroll");
-  });
-}
-
-// active nav link on scroll
-const sections = document.querySelectorAll("section");
-const nav_links = document.querySelectorAll(".nav-link");
-
-window.addEventListener("scroll", () => {
-  let current = "";
-  sections.forEach((section) => {
-    if (scrollY >= section.offsetTop - 200) {
-      current = section.getAttribute("id");
-    }
-  });
-
-  nav_links.forEach((link) => {
-    link.classList.remove("active");
-    closeSideBar();
-    if (link.getAttribute("href") === "#" + current) {
-      link.classList.add("active");
-    }
-  });
-});
-
-// scroll reveal
-const sr = ScrollReveal({
-  origin: "bottom",
-  distance: "60px",
-  duration: 1800,
-  reset: true,
-});
-
-sr.reveal(".home-wrapper", {});
-sr.reveal(".about", { interval: 200 });
-sr.reveal(".about-items", {});
-sr.reveal(".text-m", { delay: 200 });
-sr.reveal(".porforlio-items", { delay: 100, interval: 80 });
-sr.reveal(".education-wrapper", { delay: 100 });
-sr.reveal(".skills-wrapper", { delay: 100 });
-sr.reveal(".internship-wrapper", { delay: 100 });
-
-const srLeft = ScrollReveal({
-  origin: "left",
-  distance: "60px",
-  duration: 1800,
-  reset: true,
-});
-const srRight = ScrollReveal({
-  origin: "right",
-  distance: "60px",
-  duration: 1800,
-  reset: true,
-});
-
-srLeft.reveal(".contact-info", { delay: 100 });
-srLeft.reveal(".contact-items", { delay: 100 });
-srRight.reveal(".contact-input", { delay: 100 });
-srRight.reveal(".feedback-items", { delay: 100 });
-
-// typed.js effect
-new Typed(".job-post", {
-  strings: [
-    "I’m an AI Engineer",
-    "I’m a Full-Stack Developer",
-    "I’m the Founder of MacFusion Tech",
-  ],
-  loop: true,
-  typeSpeed: 100,
-  backSpeed: 80,
-  backDelay: 2000,
-});
+const G="https://github.com/Djmacco/",$=s=>document.querySelector(s);
+const P=[
+{t:"AI-Powered Inventory Management System",i:"inv-ai.jpg",b:["Built the backend (NestJS, TypeScript, Prisma, PostgreSQL), a web PWA, and an offline-first desktop app (Tauri, React) for a large-scale AI inventory platform.","Built product barcode generation, expiry-date tracking, and an AI assistant with voice commands.","Built offline AI shop analysis that shows what sells, when, and why, giving insights beyond traditional tools like Sage.","Implemented real-time updates and background jobs (Socket.IO, Redis, BullMQ); one API serves Flutter, JavaFX, and React/Next.js clients."],g:["NestJS","TypeScript","Prisma","PostgreSQL","Redis","BullMQ","Socket.IO","Tauri","React","PWA"],l:[["Live demo","https://stockai-online.vercel.app"],["Backend code",G+"StockFlow-AI-Backend"]]},
+{t:"Store Security AI",i:"camera%20detection.jpg",b:["Developed an AI-powered real-time threat detection system using PyTorch, YOLOv8, and LSTM.","Engineered a 3-layer architecture for behavioral and weapon detection achieving 88% accuracy.","Successfully identified 5 critical security threats in mobile money point field testing."],g:["Python","PyTorch","YOLOv8","LSTM"],l:[["Code",G+"security_store_alert_AI"]]},
+{t:"ISSTMADD Chatbot (Campus AI)",i:"light%20mood%20chatbot%20isstmadd.jpg",b:["Built a bilingual (EN/FR) virtual campus assistant serving 500+ university students.","Combined a residual LSTM intent classifier with a Gemini API fallback to achieve 92% inquiry accuracy.","Built an administrative dashboard tracking 200+ enrollment metrics and feedback history."],g:["Python","PyTorch","LSTM","Gemini API","Flask","SQLAlchemy"],l:[["Code",G+"Campus-AI-Chatbot"]]},
+{t:"RestoPulse (Responsive Restaurant Platform)",i:"restaurant-site.jpg",b:["Built a bilingual (FR/EN) restaurant management platform with a responsive admin dashboard, a staff PWA, and a customer QR web app.","Covers waiter, kitchen, cashier, orders, daily reports, reservations, and audit log modules, with revenue analytics in FCFA."],g:["React","TypeScript","Tailwind CSS","PWA"],l:[["Live demo","https://restau-pluse.vercel.app"],["Code",G+"RestauPluse-online-website-"]]},
+{t:"Student Registration Portal",i:"student_portal.jpg",b:["Architected a secure student enrollment system supporting 500+ student records.","Implemented workflows reducing data entry errors by 35% through dynamic form validation.","Reduced manual paperwork processing time by 50% by automating student record management."],g:["PHP","MySQL","JavaScript","HTML5","CSS3"],l:[["Code",G+"Student-portal"]]},
+{t:"E-Commerce Platform",i:"dmomac.jpg",b:["Developed a full-stack e-commerce platform using Flask, Jinja2, and SQLAlchemy.","Designed responsive interfaces that reduced page load times by 25% for 100+ daily visitors.","Built an administrative control panel for real-time order tracking and inventory management across 50+ product SKUs."],g:["Python","Flask","Jinja2","SQLAlchemy"],l:[["Code",G+"E-commerce-platform"]]}];
+const E=[
+{t:"Founder &amp; AI Engineer, MacFusion Tech",d:"August 2024 – June 2026",b:["Built and deployed custom ML models (intent classification, object detection) into live commercial applications.","Delivered 20+ web applications and REST APIs using React, Node.js, and Flask for clients in Cameroon.","Cut query times by 30% by optimizing MySQL databases.","Built backend services with real-time updates and background job processing (Socket.IO, Celery, Redis).","Ran CI/CD, Docker, and Nginx deployments using Git/GitHub workflows."]},
+{t:"AI Software Developer Intern, ISSTMADD",d:"Jun – Sep 2025, Ngaoundéré",b:["Built a bilingual (EN/FR) admission chatbot with intent classification for 500+ users.","Cut administrative workload by 60% by automating inquiry handling.","Developed backend conversational flows handling 100+ daily inquiries."]}];
+const S=[["AI &amp; Machine Learning","PyTorch, YOLOv8, LSTM, OpenCV, NumPy, Pandas, Gemini API, NLP, Computer Vision, Intent Classification"],["Languages","Python, JavaScript, TypeScript, PHP, Java, SQL, HTML/CSS"],["Frameworks &amp; Libraries","React, Node.js, NestJS, Tauri, PWA, Laravel, Flask, Tailwind CSS, Bootstrap"],["Databases &amp; Architecture","PostgreSQL, MySQL, MongoDB, Redis, REST APIs, Prisma, SQLAlchemy, Celery, Socket.IO"],["Cloud &amp; DevOps","CI/CD Pipelines, Vercel, Docker, Linux Server Administration, Nginx/Apache, Git/GitHub Workflows"]];
+const D=[["BSc in Software Engineering, ISSTMADD","July 2026","Focus on software development, database systems, algorithms, AI, and software engineering."],["HND in Computer Software Engineering, ISSTMADD","August 2025","2-year program focused on software architecture, core database design, and web technologies."]];
+const ul=a=>`<ul class="b">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+$("#pj").innerHTML=P.map(p=>`<article class="card proj"><img src="/${p.i}" alt="${p.t}" loading="lazy"><div><h3>${p.t}</h3>${ul(p.b)}<div class="links">${p.l.map(k=>`<a href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join("")}</div><div class="chips">${p.g.map(c=>`<span class="chip">${c}</span>`).join("")}</div></div></article>`).join("");
+$("#ex").innerHTML=E.map(e=>`<article class="card"><h3>${e.t}</h3><p class="when">${e.d}</p>${ul(e.b)}</article>`).join("");
+$("#sk").innerHTML=S.map(s=>`<div><h3>${s[0]}</h3><div class="chips">${s[1].split(", ").map(c=>`<span class="chip">${c}</span>`).join("")}</div></div>`).join("");
+$("#ed").innerHTML=D.map(d=>`<article class="card"><h3>${d[0]}</h3><p class="when">${d[1]}</p><p style="margin:0;color:#C9D4E6;font-size:.93rem">${d[2]}</p></article>`).join("");
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+const top=$("#top");addEventListener("scroll",()=>top.classList.toggle("show",scrollY>600));
+top.onclick=()=>scrollTo({top:0});
+try{emailjs.init({publicKey:"MggbZOxEzWbRvrSyH"})}catch(e){}
+$("#f").addEventListener("submit",async ev=>{ev.preventDefault();const form=ev.currentTarget;const button=form.querySelector('button[type="submit"]');const st=$("#st");
+ button.disabled=true;button.textContent="Sending…";st.textContent="Sending your message…";st.style.color="";
+ try{await emailjs.send("service_7h3xpxs","template_hr0r00k",{email:$("#fe").value.trim(),name:$("#fn").value.trim(),subject:$("#fs").value.trim(),message:$("#fm").value.trim()});
+  form.reset();st.textContent="Message sent successfully!";st.style.color="#4ADE80"}
+ catch(e){st.textContent="Could not send. Please email bindemacvette@gmail.com directly.";st.style.color="#F87171"}
+ finally{button.disabled=false;button.textContent="Send message"}});
