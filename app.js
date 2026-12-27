@@ -136,9 +136,9 @@ srRight.reveal(".feedback-items", { delay: 100 });
 // typed.js effect
 new Typed(".job-post", {
   strings: [
-    "I'm a Software Engineer",
-    "I'm an Expert in Machine Learning",
-    "I'm a Full-Stack Developer",
+    "I’m an AI Engineer",
+    "I’m a Full-Stack Developer",
+    "I’m the Founder of MacFusion Tech",
   ],
   loop: true,
   typeSpeed: 100,
