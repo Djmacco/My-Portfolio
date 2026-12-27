@@ -1,512 +1,154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mac Vette Binde – AI Engineer | Full-Stack Developer</title>
-    <meta name="description" content="Portfolio of Mac Vette Binde, AI Engineer and Full-Stack Developer based in Yaoundé, Cameroon." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="footer_style.css" />
-  </head>
-  <body>
-    <!-- nav -->
-    <nav class="nav-bar">
-      <img
-        class="logo"
-        src="org-logo.jpeg"
-        alt="Logo"
-        width="150"
-        height="55"
-      />
-      <p class="T-dreams">MacFusion Tech</p>
-
-      <svg
-        id="open-nav-bar"
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        fill="#ffffff"
-        viewBox="0 0 18 18"
-      >
-        <path
-          fill-rule="evenodd"
-          d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
-        />
-      </svg>
-
-      <div class="nav-items">
-        <svg
-          id="close-nav-bar"
-          xmlns="http://www.w3.org/2000/svg"
-          width="22"
-          height="22"
-          fill="currentColor"
-          viewBox="0 0 16 16"
-        >
-          <path
-            d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"
-          />
-        </svg>
-        <a class="nav-link" href="#home">Home</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#portfolio">Projects</a>
-        <a class="nav-link" href="#contact">Contact</a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Vette Binde – AI Engineer | Full-Stack Developer</title>
+<meta name="description" content="Portfolio of Mac Vette Binde, AI Engineer and Full-Stack Developer based in Yaoundé, Cameroon.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A0F1E;--panel:#111A30;--line:#1F2B47;--ink:#E7EDF7;--mut:#93A2BC;--acc:#22D3EE;--acc2:#8B5CF6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Poppins,system-ui,sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem;display:grid;gap:2rem}
+@media(min-width:60rem){.wrap{grid-template-columns:20rem 1fr;gap:5rem}}
+aside{padding:3rem 0 1rem}
+@media(min-width:60rem){aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:5rem 0 3rem}}
+.me{width:7rem;height:7rem;border-radius:50%;object-fit:cover;border:2px solid var(--line);margin:0 0 1.2rem;display:block}
+h1{font-size:2.5rem;line-height:1.1;margin:0 0 .6rem;font-weight:700}
+.role{font-size:1.15rem;font-weight:500;color:var(--acc);margin:0 0 .8rem}
+.tag{color:var(--mut);max-width:19rem;margin:0 0 1.5rem}
+nav ul{list-style:none;margin:0 0 1.5rem;padding:0;display:none}
+@media(min-width:60rem){nav ul{display:block}}
+nav a{display:flex;align-items:center;gap:.8rem;color:var(--mut);padding:.45rem 0;font-weight:500;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+nav a:hover{color:var(--ink);text-decoration:none}
+nav a::before{content:"";width:2rem;height:1px;background:var(--mut);transition:.2s}
+nav a.on{color:var(--ink)}nav a.on::before{width:4rem;background:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#04222A;font-weight:600;padding:.7rem 1.3rem;border-radius:6px;border:0;cursor:pointer;font:600 .95rem Poppins,sans-serif}
+.btn:hover{filter:brightness(1.1);text-decoration:none}
+.btn.o{background:none;color:var(--acc);border:1px solid var(--acc)}
+.soc{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:1.2rem;font-size:.9rem}
+.soc a{color:var(--mut)}.soc a:hover{color:var(--acc)}
+main{padding:1rem 0 4rem}
+section{margin-bottom:5rem}
+h2{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 1.6rem;font-weight:600}
+.lead{font-size:1.05rem;color:#C9D4E6;margin:0 0 1.6rem}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+@media(min-width:40rem){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem}
+.stat b{display:block;font-size:1.7rem;color:var(--acc);line-height:1.2}.stat span{font-size:.8rem;color:var(--mut)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1.3rem;margin-bottom:1.2rem;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--acc)}
+.proj{display:grid;gap:1.2rem}
+@media(min-width:48rem){.proj{grid-template-columns:15rem 1fr}}
+.proj img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#0d1429}
+h3{margin:0 0 .3rem;font-size:1.1rem;font-weight:600}
+.when{color:var(--mut);font-size:.85rem;margin:0 0 .6rem}
+ul.b{margin:.5rem 0 0;padding-left:1.1rem;color:#C9D4E6;font-size:.93rem}ul.b li{margin:.3rem 0}
+.links{margin:.8rem 0 0;font-weight:600;font-size:.9rem;display:flex;gap:1.2rem;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.chip{background:rgba(139,92,246,.15);color:#C4B5FD;border-radius:999px;padding:.15rem .7rem;font-size:.75rem;font-weight:500}
+.sk{display:grid;gap:1.2rem}.sk h3{font-size:.95rem;color:var(--acc)}
+.sk .chip{background:var(--panel);border:1px solid var(--line);color:var(--ink);font-size:.82rem}
+.edu{display:grid;gap:1.2rem}
+.contact{display:grid;gap:2rem}@media(min-width:48rem){.contact{grid-template-columns:1fr 1.3fr}}
+.ci p{margin:0 0 1rem}.ci small{display:block;color:var(--mut)}
+form{display:grid;gap:.8rem}
+input,textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.75rem .9rem;font:inherit}
+textarea{min-height:8rem;resize:vertical}
+#st{min-height:1.4rem;font-size:.9rem;margin:0}
+footer{color:var(--mut);font-size:.85rem;padding:0 0 3rem}
+#top{position:fixed;right:1rem;bottom:1rem;width:2.8rem;height:2.8rem;border-radius:50%;border:0;background:var(--acc2);color:#fff;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div>
+    <img class="me" src="/my_profile_pic.jpg" width="112" height="112" alt="Photo of Mac Vette Binde">
+    <h1>Mac Vette Binde</h1>
+    <p class="role">AI Engineer | Full-Stack Developer</p>
+    <p class="tag">Yaoundé, Cameroon. I build and deploy machine learning systems inside real products.</p>
+    <nav aria-label="Sections"><ul>
+      <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+    </ul></nav>
+    <a class="btn" href="/Mac_Vette_Binde_AI_Engineer_CV.pdf" download>Download CV</a>
+  </div>
+  <div class="soc">
+    <a href="https://github.com/Djmacco" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/binde-mac-vette-a082aa2a6" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:bindemacvette@gmail.com">Email</a>
+  </div>
+</aside>
+<main>
+  <section id="about"><h2>About</h2>
+    <p class="lead">AI Engineer with 3+ years of experience building and deploying machine learning systems inside real products. Delivered 20+ web applications, a bilingual NLP chatbot serving 500+ users, and a computer vision threat-detection system. Skilled in PyTorch, LLM integration (Gemini API), AI-powered inventory systems, and production backends in Python and Node.js/TypeScript.</p>
+    <div class="stats">
+      <div class="stat"><b>3+</b><span>years of experience</span></div><div class="stat"><b>20+</b><span>web applications delivered</span></div>
+      <div class="stat"><b>500+</b><span>chatbot users</span></div><div class="stat"><b>92%</b><span>chatbot inquiry accuracy</span></div>
+    </div>
+  </section>
+  <section id="projects"><h2>Projects</h2><div id="pj"></div></section>
+  <section id="experience"><h2>Experience</h2><div id="ex"></div></section>
+  <section id="skills"><h2>Skills</h2><div class="sk" id="sk"></div></section>
+  <section id="education"><h2>Education</h2><div class="edu" id="ed"></div></section>
+  <section id="contact"><h2>Get in touch</h2>
+    <div class="contact">
+      <div class="ci">
+        <p>Have a project or opportunity in mind? Send me a message.</p>
+        <p><small>Email</small><a href="mailto:bindemacvette@gmail.com">bindemacvette@gmail.com</a></p>
+        <p><small>Phone</small><a href="tel:+237681862673">+237 681862673</a></p>
+        <p><small>Chat</small><a href="https://wa.me/237653026456" target="_blank" rel="noopener">WhatsApp</a> &nbsp;|&nbsp; <a href="https://t.me/techdream200" target="_blank" rel="noopener">Telegram</a></p>
       </div>
-    </nav>
-
-    <main class="wrapper-container">
-      <!-- home -->
-      <section class="home-wrapper" id="home">
-        <div class="home-items">
-          <div class="text-motive">
-            <p class="text-m">AI Engineer | Full-Stack Developer</p>
-            <p class="text-m2">
-              Delivered 20+ web applications, a bilingual NLP chatbot serving
-              500+ users, and a computer vision threat-detection system.
-            </p>
-          </div>
-
-          <div class="job-post">I’m an AI Engineer</div>
-
-          <div class="icons">
-            <a
-              href="https://www.linkedin.com/in/binde-mac-vette-a082aa2a6"
-              aria-label="LinkedIn"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                fill="#fff"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
-                />
-              </svg>
-            </a>
-            <a
-              href="https://www.facebook.com/profile.php?id=61559424610962"
-              aria-label="Facebook"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                fill="#fff"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"
-                />
-              </svg>
-            </a>
-            <a href="https://x.com/techdreams200" aria-label="X / Twitter">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                fill="#fff"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"
-                />
-              </svg>
-            </a>
-            <a href="https://github.com/Djmacco" aria-label="GitHub">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                fill="#fff"
-                viewBox="0 0 16 16"
-              >
-                <path
-                  d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"
-                />
-              </svg>
-            </a>
-          </div>
-
-          <div class="hire-me">
-            <a href="#contact">
-              <button onclick="showTextBox()">Hire me</button>
-            </a>
-            <a href="#contact">
-              <img
-                class="arrow-down"
-                src="/arrow-down-circle.svg"
-                alt="scroll down"
-              />
-              Scroll down
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- about -->
-      <section class="about" id="about">
-        <h3 class="about-us-h3">About Me</h3>
-        <div class="profile-control">
-          <div class="text-wrapper">
-            <p class="inner-text">
-              <span>Mac Vette Binde</span><br /><br />
-              AI Engineer with 3+ years of experience building and deploying
-              machine learning systems inside real products. Delivered 20+ web
-              applications, a bilingual NLP chatbot serving 500+ users, and a
-              computer vision threat-detection system. Skilled in PyTorch, LLM
-              integration (Gemini API), AI-powered inventory systems, and
-              production backends in Python and Node.js/TypeScript.
-            </p>
-          </div>
-          <div class="profile-img">
-            <img
-              class="my-profile-img"
-              src="/my_profile_pic.png"
-              alt="Mac Vette Binde"
-            />
-          </div>
-        </div>
-        <div class="handle-btn-cv">
-          <a href="/Mac_Vette_Binde_AI_Engineer_CV.pdf" download>
-            <button class="dowload-cv">
-              <img class="dw-btn" src="/download.svg" alt="" /> Download CV
-            </button>
-          </a>
-        </div>
-      </section>
-
-      <!-- experience -->
-      <section class="experience-wrapper" id="experience">
-        <h3 class="experience-h">Experience</h3>
-        <div class="experience">
-          <span class="internship-wrapper">
-            <h4 class="internship-h">Experience</h4>
-            <div class="internship">
-              <p class="role-title">Founder &amp; AI Engineer, MacFusion Tech</p>
-              <p class="role-date">August 2024 – June 2026</p>
-              <ul>
-                <li>Built and deployed custom ML models (intent classification, object detection) into live commercial applications.</li>
-                <li>Delivered 20+ web applications and REST APIs using React, Node.js, and Flask for clients in Cameroon.</li>
-                <li>Cut query times by 30% by optimizing MySQL databases.</li>
-                <li>Built backend services with real-time updates and background job processing (Socket.IO, Celery, Redis).</li>
-                <li>Ran CI/CD, Docker, and Nginx deployments using Git/GitHub workflows.</li>
-              </ul>
-              <p class="role-title">AI Software Developer Intern, ISSTMADD</p>
-              <p class="role-date">Jun – Sep 2025, Ngaoundéré</p>
-              <ul>
-                <li>Built a bilingual (EN/FR) admission chatbot with intent classification for 500+ users.</li>
-                <li>Cut administrative workload by 60% by automating inquiry handling.</li>
-                <li>Developed backend conversational flows handling 100+ daily inquiries.</li>
-              </ul>
-            </div>
-          </span>
-
-          <span class="education-wrapper">
-            <h4>Education</h4>
-            <ul>
-              <li>
-                <strong>BSc in Software Engineering, ISSTMADD</strong><br />
-                July 2026<br />
-                Focus on software development, database systems, algorithms, AI, and software engineering.
-              </li>
-              <li>
-                <strong>HND in Computer Software Engineering, ISSTMADD</strong><br />
-                August 2025<br />
-                2-year program focused on software architecture, core database design, and web technologies.
-              </li>
-            </ul>
-          </span>
-
-          <span class="skills-wrapper">
-            <h4>Skills</h4>
-            <div class="skills">
-              <div class="skill-category">
-                <p class="skill-cat-title">AI &amp; Machine Learning</p>
-                <p class="skill-text">PyTorch, YOLOv8, LSTM, OpenCV, NumPy, Pandas, Gemini API, NLP, Computer Vision, Intent Classification</p>
-              </div>
-              <div class="skill-category">
-                <p class="skill-cat-title">Languages</p>
-                <p class="skill-text">Python, JavaScript, TypeScript, PHP, Java, SQL, HTML/CSS</p>
-              </div>
-              <div class="skill-category">
-                <p class="skill-cat-title">Frameworks &amp; Libraries</p>
-                <p class="skill-text">React, Node.js, NestJS, Tauri, PWA, Laravel, Flask, Tailwind CSS, Bootstrap</p>
-              </div>
-              <div class="skill-category">
-                <p class="skill-cat-title">Databases &amp; Architecture</p>
-                <p class="skill-text">PostgreSQL, MySQL, MongoDB, Redis, REST APIs, Prisma, SQLAlchemy, Celery, Socket.IO</p>
-              </div>
-              <div class="skill-category">
-                <p class="skill-cat-title">Cloud &amp; DevOps</p>
-                <p class="skill-text">CI/CD Pipelines, Vercel, Docker, Linux Server Administration, Nginx/Apache, Git/GitHub Workflows</p>
-              </div>
-            </div>
-          </span>
-        </div>
-      </section>
-
-      <!-- portfolio -->
-      <section class="porforlio-wrapper" id="portfolio">
-        <h3 class="porforlio-h">Projects</h3>
-        <div class="porforlio-container">
-          <div class="porforlio-items">
-            <img src="/camera detection.jpg" alt="Store Security AI" />
-            <p class="work-title">Store Security AI</p>
-            <ul class="proj-points">
-              <li>Developed an AI-powered real-time threat detection system using PyTorch, YOLOv8, and LSTM.</li>
-              <li>Engineered a 3-layer architecture for behavioral and weapon detection achieving 88% accuracy.</li>
-              <li>Successfully identified 5 critical security threats in mobile money point field testing.</li>
-              <li class="proj-links"><a href="https://github.com/Djmacco/security_store_alert_AI" target="_blank" rel="noopener">Code</a></li>
-            </ul>
-            <div class="btn-row">
-              <button>Python</button><button>PyTorch</button><button>YOLOv8</button><button>LSTM</button>
-            </div>
-          </div>
-          <div class="porforlio-items">
-            <img src="/light mood chatbot isstmadd.jpg" alt="ISSTMADD Chatbot (Campus AI)" />
-            <p class="work-title">ISSTMADD Chatbot (Campus AI)</p>
-            <ul class="proj-points">
-              <li>Built a bilingual (EN/FR) virtual campus assistant serving 500+ university students.</li>
-              <li>Combined a residual LSTM intent classifier with a Gemini API fallback to achieve 92% inquiry accuracy.</li>
-              <li>Built an administrative dashboard tracking 200+ enrollment metrics and feedback history.</li>
-              <li class="proj-links"><a href="https://github.com/Djmacco/Campus-AI-Chatbot" target="_blank" rel="noopener">Code</a></li>
-            </ul>
-            <div class="btn-row">
-              <button>Python</button><button>PyTorch</button><button>LSTM</button><button>Gemini API</button><button>Flask</button><button>SQLAlchemy</button>
-            </div>
-          </div>
-          <div class="porforlio-items">
-            <img src="/inv-ai.jpg" alt="AI-Powered Inventory Management System" />
-            <p class="work-title">AI-Powered Inventory Management System</p>
-            <ul class="proj-points">
-              <li>Built the backend (NestJS, TypeScript, Prisma, PostgreSQL), a web PWA, and an offline-first desktop app (Tauri, React) for a large-scale AI inventory platform.</li>
-              <li>Built product barcode generation, expiry-date tracking, and an AI assistant with voice commands.</li>
-              <li>Built offline AI shop analysis that shows what sells, when, and why, giving insights beyond traditional tools like Sage.</li>
-              <li>Implemented real-time updates and background jobs (Socket.IO, Redis, BullMQ); one API serves Flutter, JavaFX, and React/Next.js clients.</li>
-              <li class="proj-links"><a href="https://stockai-online.vercel.app" target="_blank" rel="noopener">Live demo</a> | <a href="https://github.com/Djmacco/StockFlow-AI-Backend" target="_blank" rel="noopener">Backend code</a></li>
-            </ul>
-            <div class="btn-row">
-              <button>NestJS</button><button>TypeScript</button><button>Prisma</button><button>PostgreSQL</button><button>Redis</button><button>BullMQ</button><button>Socket.IO</button><button>Tauri</button><button>React</button><button>PWA</button>
-            </div>
-          </div>
-          <div class="porforlio-items">
-            <img src="/student_portal.jpg" alt="Student Registration Portal" />
-            <p class="work-title">Student Registration Portal</p>
-            <ul class="proj-points">
-              <li>Architected a secure student enrollment system supporting 500+ student records.</li>
-              <li>Implemented workflows reducing data entry errors by 35% through dynamic form validation.</li>
-              <li>Reduced manual paperwork processing time by 50% by automating student record management.</li>
-              <li class="proj-links"><a href="https://github.com/Djmacco/Student-portal" target="_blank" rel="noopener">Code</a></li>
-            </ul>
-            <div class="btn-row">
-              <button>JavaScript</button><button>HTML5</button><button>CSS3</button><button>PHP</button><button>MySQL</button>
-            </div>
-          </div>
-          <div class="porforlio-items">
-            <img src="/dmomac.jpg" alt="E-Commerce Platform" />
-            <p class="work-title">E-Commerce Platform</p>
-            <ul class="proj-points">
-              <li>Developed a full-stack e-commerce platform using Flask, Jinja2, and SQLAlchemy.</li>
-              <li>Designed responsive interfaces that reduced page load times by 25% for 100+ daily visitors.</li>
-              <li>Built an administrative control panel for real-time order tracking and inventory management across 50+ product SKUs.</li>
-              <li class="proj-links"><a href="https://github.com/Djmacco/E-commerce-platform" target="_blank" rel="noopener">Code</a></li>
-            </ul>
-            <div class="btn-row">
-              <button>Python</button><button>Flask</button><button>Jinja2</button><button>SQLAlchemy</button>
-            </div>
-          </div>
-          <div class="porforlio-items">
-            <img src="/restaurant-site.jpg" alt="RestoPulse restaurant management dashboard" />
-            <p class="work-title">RestoPulse (Responsive Restaurant Platform)</p>
-            <ul class="proj-points">
-              <li>Built a bilingual (FR/EN) restaurant management platform with a responsive admin dashboard, a staff PWA, and a customer QR web app.</li>
-              <li>Covers waiter, kitchen, cashier, orders, daily reports, reservations, and audit log modules, with revenue analytics in FCFA.</li>
-              <li class="proj-links"><a href="https://restau-pluse.vercel.app" target="_blank" rel="noopener">Live demo</a> | <a href="https://github.com/Djmacco/RestauPluse-online-website-" target="_blank" rel="noopener">Code</a></li>
-            </ul>
-            <div class="btn-row">
-              <button>React</button><button>TypeScript</button><button>Tailwind CSS</button><button>PWA</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- contact -->
-      <section class="contact-wrapper" id="contact">
-        <div class="contact">
-          <h3 class="contact-h">Get in Touch</h3>
-          <p class="cantact-h-i">Have a project in mind? Contact Us here.</p>
-        </div>
-        <div class="contact-form">
-          <div class="contact-info">
-            <p class="tel">Call Us</p>
-            <span class="call-c">
-              <img class="telephone" src="/telephone.svg" alt="" />
-              <b>+237 681862673</b>
-            </span>
-            <p class="tel">Email</p>
-            <span class="call-c">
-              <b><a href="mailto:bindemacvette@gmail.com" style="color: inherit">bindemacvette@gmail.com</a></b>
-            </span>
-            <p class="tel">Message Us on</p>
-            <div class="mess-icon">
-              <a href="https://wa.me/237653026456" aria-label="WhatsApp">
-                <img src="whatsapp.svg" alt="WhatsApp" />
-              </a>
-              <a href="https://t.me/techdream200" aria-label="Telegram">
-                <img src="telegram.svg" alt="Telegram" />
-              </a>
-            </div>
-          </div>
-
-          <div class="contact-input">
-            <p class="tel">Send Us an Email</p>
-            <input
-              type="email"
-              class="input-email"
-              placeholder="Your email"
-              name="email"
-            />
-            <input
-              type="text"
-              class="input-name"
-              placeholder="Your name"
-              name="name"
-            />
-            <input
-              type="text"
-              class="input-subject"
-              placeholder="Subject"
-              name="subject"
-            />
-            <textarea
-              id="message"
-              name="message"
-              placeholder="Tell me about your project or opportunity..."
-            ></textarea>
-            <img class="send-email" src="/send.svg" alt="Send" />
-            <span class="email-sent"></span>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- footer -->
-    <footer>
-      <div class="footer-container">
-        <div class="wrapper-contact">
-          <span>
-            <p class="title">Socials</p>
-            <div class="contact-items">
-              <div>
-                <a href="https://x.com/techdreams200">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    fill="#fff"
-                    viewBox="0 0 16 16"
-                  >
-                    <path
-                      d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"
-                    />
-                  </svg>
-                  Twitter / X
-                </a>
-              </div>
-              <div>
-                <a href="https://github.com/Djmacco">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    fill="#fff"
-                    viewBox="0 0 16 16"
-                  >
-                    <path
-                      d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"
-                    />
-                  </svg>
-                  GitHub
-                </a>
-              </div>
-              <div>
-                <a href="https://www.linkedin.com/in/binde-mac-vette-a082aa2a6">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    fill="#fff"
-                    viewBox="0 0 16 16"
-                  >
-                    <path
-                      d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"
-                    />
-                  </svg>
-                  LinkedIn
-                </a>
-              </div>
-              <div>
-                <a href="https://www.tiktok.com/@techdreams1">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="14"
-                    height="14"
-                    fill="currentColor"
-                    viewBox="0 0 16 16"
-                  >
-                    <path
-                      d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"
-                    />
-                  </svg>
-                  TikTok
-                </a>
-              </div>
-            </div>
-          </span>
-
-          <span>
-            <p class="title">About Me</p>
-            <div class="about-items">
-              <div>AI Engineer</div>
-              <div>Full-Stack Developer</div>
-              <div>Founder, MacFusion Tech</div>
-              <div><a href="#portfolio">Projects</a></div>
-            </div>
-          </span>
-
-          <span>
-            <p class="title">Feedback</p>
-            <div class="feedback-items">
-              <div>Like</div>
-              <div><a href="#message">Comment</a></div>
-              <div>Share</div>
-            </div>
-          </span>
-        </div>
-
-        <div class="reserve-right">
-          <p>&copy; 2026 Mac Vette Binde — All rights reserved</p>
-        </div>
-      </div>
-    </footer>
-  </body>
-
-  <script src="https://unpkg.com/scrollreveal"></script>
-  <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-  <script src="app.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script>
-    (function () {
-      emailjs.init({ publicKey: "MggbZOxEzWbRvrSyH" });
-    })();
-  </script>
+      <form id="f" class="card">
+        <input id="fe" type="email" placeholder="Your email" autocomplete="email" required>
+        <input id="fn" placeholder="Your name" autocomplete="name" required>
+        <input id="fs" placeholder="Subject" required>
+        <textarea id="fm" placeholder="Tell me about your project or opportunity…" required></textarea>
+        <button class="btn" type="submit">Send message</button><p id="st" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <footer>© 2026 Mac Vette Binde</footer>
+</main>
+</div>
+<button id="top" aria-label="Back to top">↑</button>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+const G="https://github.com/Djmacco/",$=s=>document.querySelector(s);
+const P=[
+{t:"AI-Powered Inventory Management System",i:"inv-ai.jpg",b:["Built the backend (NestJS, TypeScript, Prisma, PostgreSQL), a web PWA, and an offline-first desktop app (Tauri, React) for a large-scale AI inventory platform.","Built product barcode generation, expiry-date tracking, and an AI assistant with voice commands.","Built offline AI shop analysis that shows what sells, when, and why, giving insights beyond traditional tools like Sage.","Implemented real-time updates and background jobs (Socket.IO, Redis, BullMQ); one API serves Flutter, JavaFX, and React/Next.js clients."],g:["NestJS","TypeScript","Prisma","PostgreSQL","Redis","BullMQ","Socket.IO","Tauri","React","PWA"],l:[["Live demo","https://stockai-online.vercel.app"],["Backend code",G+"StockFlow-AI-Backend"]]},
+{t:"Store Security AI",i:"camera%20detection.jpg",b:["Developed an AI-powered real-time threat detection system using PyTorch, YOLOv8, and LSTM.","Engineered a 3-layer architecture for behavioral and weapon detection achieving 88% accuracy.","Successfully identified 5 critical security threats in mobile money point field testing."],g:["Python","PyTorch","YOLOv8","LSTM"],l:[["Code",G+"security_store_alert_AI"]]},
+{t:"ISSTMADD Chatbot (Campus AI)",i:"light%20mood%20chatbot%20isstmadd.jpg",b:["Built a bilingual (EN/FR) virtual campus assistant serving 500+ university students.","Combined a residual LSTM intent classifier with a Gemini API fallback to achieve 92% inquiry accuracy.","Built an administrative dashboard tracking 200+ enrollment metrics and feedback history."],g:["Python","PyTorch","LSTM","Gemini API","Flask","SQLAlchemy"],l:[["Code",G+"Campus-AI-Chatbot"]]},
+{t:"RestoPulse (Responsive Restaurant Platform)",i:"restaurant-site.jpg",b:["Built a bilingual (FR/EN) restaurant management platform with a responsive admin dashboard, a staff PWA, and a customer QR web app.","Covers waiter, kitchen, cashier, orders, daily reports, reservations, and audit log modules, with revenue analytics in FCFA."],g:["React","TypeScript","Tailwind CSS","PWA"],l:[["Live demo","https://restau-pluse.vercel.app"],["Code",G+"RestauPluse-online-website-"]]},
+{t:"Student Registration Portal",i:"student_portal.jpg",b:["Architected a secure student enrollment system supporting 500+ student records.","Implemented workflows reducing data entry errors by 35% through dynamic form validation.","Reduced manual paperwork processing time by 50% by automating student record management."],g:["PHP","MySQL","JavaScript","HTML5","CSS3"],l:[["Code",G+"Student-portal"]]},
+{t:"E-Commerce Platform",i:"dmomac.jpg",b:["Developed a full-stack e-commerce platform using Flask, Jinja2, and SQLAlchemy.","Designed responsive interfaces that reduced page load times by 25% for 100+ daily visitors.","Built an administrative control panel for real-time order tracking and inventory management across 50+ product SKUs."],g:["Python","Flask","Jinja2","SQLAlchemy"],l:[["Code",G+"E-commerce-platform"]]}];
+const E=[
+{t:"Founder &amp; AI Engineer, MacFusion Tech",d:"August 2024 – June 2026",b:["Built and deployed custom ML models (intent classification, object detection) into live commercial applications.","Delivered 20+ web applications and REST APIs using React, Node.js, and Flask for clients in Cameroon.","Cut query times by 30% by optimizing MySQL databases.","Built backend services with real-time updates and background job processing (Socket.IO, Celery, Redis).","Ran CI/CD, Docker, and Nginx deployments using Git/GitHub workflows."]},
+{t:"AI Software Developer Intern, ISSTMADD",d:"Jun – Sep 2025, Ngaoundéré",b:["Built a bilingual (EN/FR) admission chatbot with intent classification for 500+ users.","Cut administrative workload by 60% by automating inquiry handling.","Developed backend conversational flows handling 100+ daily inquiries."]}];
+const S=[["AI &amp; Machine Learning","PyTorch, YOLOv8, LSTM, OpenCV, NumPy, Pandas, Gemini API, NLP, Computer Vision, Intent Classification"],["Languages","Python, JavaScript, TypeScript, PHP, Java, SQL, HTML/CSS"],["Frameworks &amp; Libraries","React, Node.js, NestJS, Tauri, PWA, Laravel, Flask, Tailwind CSS, Bootstrap"],["Databases &amp; Architecture","PostgreSQL, MySQL, MongoDB, Redis, REST APIs, Prisma, SQLAlchemy, Celery, Socket.IO"],["Cloud &amp; DevOps","CI/CD Pipelines, Vercel, Docker, Linux Server Administration, Nginx/Apache, Git/GitHub Workflows"]];
+const D=[["BSc in Software Engineering, ISSTMADD","July 2026","Focus on software development, database systems, algorithms, AI, and software engineering."],["HND in Computer Software Engineering, ISSTMADD","August 2025","2-year program focused on software architecture, core database design, and web technologies."]];
+const ul=a=>`<ul class="b">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+$("#pj").innerHTML=P.map(p=>`<article class="card proj"><img src="/${p.i}" alt="${p.t}" loading="lazy"><div><h3>${p.t}</h3>${ul(p.b)}<div class="links">${p.l.map(k=>`<a href="${k[1]}" target="_blank" rel="noopener">${k[0]} ↗</a>`).join("")}</div><div class="chips">${p.g.map(c=>`<span class="chip">${c}</span>`).join("")}</div></div></article>`).join("");
+$("#ex").innerHTML=E.map(e=>`<article class="card"><h3>${e.t}</h3><p class="when">${e.d}</p>${ul(e.b)}</article>`).join("");
+$("#sk").innerHTML=S.map(s=>`<div><h3>${s[0]}</h3><div class="chips">${s[1].split(", ").map(c=>`<span class="chip">${c}</span>`).join("")}</div></div>`).join("");
+$("#ed").innerHTML=D.map(d=>`<article class="card"><h3>${d[0]}</h3><p class="when">${d[1]}</p><p style="margin:0;color:#C9D4E6;font-size:.93rem">${d[2]}</p></article>`).join("");
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.hash==="#"+e.target.id))}),{rootMargin:"-30% 0px -60% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+const top=$("#top");addEventListener("scroll",()=>top.classList.toggle("show",scrollY>600));
+top.onclick=()=>scrollTo({top:0});
+try{emailjs.init({publicKey:"MggbZOxEzWbRvrSyH"})}catch(e){}
+$("#f").addEventListener("submit",async ev=>{ev.preventDefault();const st=$("#st");st.textContent="Sending…";
+ try{await emailjs.send("service_7h3xpxs","template_hr0r00k",{email:$("#fe").value.trim(),name:$("#fn").value.trim(),subject:$("#fs").value.trim(),message:$("#fm").value.trim()});
+  ev.target.reset();st.textContent="Message sent successfully!";st.style.color="#4ADE80"}
+ catch(e){st.textContent="Could not send. Please email bindemacvette@gmail.com directly.";st.style.color="#F87171"}});
+</script>
+</body>
 </html>
